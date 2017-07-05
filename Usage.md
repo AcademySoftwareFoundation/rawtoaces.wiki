@@ -15,34 +15,36 @@ While preferred, camera spectral sensitivity data is not commonly known to gener
 A help message with a description of all command line options can be obtained by typing the following command:
 	
 	$ rawtoaces --help
-	rawtoaces - convert RAW digital camera files to ACES
-	
+		rawtoaces - convert RAW digital camera files to ACES
+
 	Usage:
 	  rawtoaces file ...
 	  rawtoaces [options] file
 	  rawtoaces --help
 	  rawtoaces --version
-	
+
 	IDT options:
 	  --help                  Show this screen
 	  --version               Show version
-	  --wb-method [0-4] [str] White balance factor calculation method
-	                            0=white balance using file metadata
-	                            1=white balance using user specified illuminant [str]
-	                            2=Average the whole image for white balance
-	                            3=Average a grey box for white balance <x y w h>
-	                            4=Use custom white balance  <r g b g>
-	                            (default = 0)
+	  --wb-method [0-4]       White balance factor calculation method
+								0=white balance using file metadata 
+								1=white balance using user specified illuminant [str] 
+								2=Average the whole image for white balance
+								3=Average a grey box for white balance <x y w h>
+								4=Use custom white balance  <r g b g>
+								(default = 0)
 	  --mat-method [0-2]      IDT matrix calculation method
-	                            0=Calculate matrix from camera spec sens
-	                            1=Use file metadata color matrix
-	                            2=Use adobe coeffs
-	                            (default = 0)
-	  --ss-path <path>        Specify the path to camera sensitivity data
-	                            (default = /usr/local/include/RAWTOACES/data/camera)
-	  --exp-comp float        Set exposure compensation factor (default = 1.0)
-	  --cameras               Show a list of supported cameras
-	
+								0=Calculate matrix from camera spec sens
+								1=Use file metadata color matrix
+								2=Use adobe coeffs included in libraw
+								(default = 0)
+								(default = /usr/local/include/rawtoaces/data/camera)
+	  --headroom float        Set highlight headroom factor (default = 6.0)
+	  --cameras               Show a list of supported cameras/models by LibRaw
+	  --valid-illums          Show a list of illuminants
+	  --valid-cameras         Show a list of cameras/models with available
+							  spectral sensitivity datasets
+
 	Raw conversion options:
 	  -c float                Set adjust maximum threshold (default = 0.75)
 	  -C <r b>                Correct chromatic aberration
@@ -51,7 +53,7 @@ A help message with a description of all command line options can be obtained by
 	  -k <num>                Set the darkness level
 	  -S <num>                Set the saturation level
 	  -n <num>                Set threshold for wavelet denoising
-	  -H [0-9]                Highlight mode (0=clip, 1=unclip, 2=blend, 3+=rebuild) (default = 2)
+	  -H [0-9]                Highlight mode (0=clip, 1=unclip, 2=blend, 3+=rebuild) (default = 0)
 	  -t [0-7]                Flip image (0=none, 3=180, 5=90CCW, 6=90CW)
 	  -j                      Don't stretch or rotate raw pixels
 	  -W                      Don't automatically brighten the image
@@ -63,7 +65,7 @@ A help message with a description of all command line options can be obtained by
 	  -s [0..N-1]             Select one raw image from input file
 	  -G                      Use green_matching() filter
 	  -B <x y w h>            Use cropbox
-	
+
 	Benchmarking options:
 	  -v                      Verbose: print progress messages (repeated -v will add verbosity)
 	  -F                      Use FILE I/O instead of streambuf API
