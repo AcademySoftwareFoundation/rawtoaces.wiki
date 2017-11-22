@@ -259,3 +259,20 @@ Ceres Solver is an open source library for solving Non-linear Least Squares prob
 	
 	And then repeat installation of rawtoaces.
 
+	If you have a previous installation of ceres-solver and receive the following error after installing and running rawtoaces:
+
+	```sh
+	dyld: Library not loaded: /usr/local/opt/suite-sparse/lib/libsuitesparseconfig.4.5.5.dylib
+	Referenced from: /usr/local/opt/ceres-solver/lib/libceres.1.dylib
+	Reason: image not found
+	Trace/BPT trap: 5
+	```
+
+	You should update your brew install of ceres-solver using the following command:
+
+	```sh
+	$ brew reinstall --HEAD ceres-solver
+	```
+
+	And then repeat installation of rawtoaces.
+
